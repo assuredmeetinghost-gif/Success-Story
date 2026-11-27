@@ -1,0 +1,171 @@
+1
+00:00:00,800 --> 00:00:04,870
+Meridian stopped guessing demand, and got its sales back.
+
+2
+00:00:04,870 --> 00:00:09,441
+This is the story of a 25-week turnaround in demand forecasting,
+
+3
+00:00:09,441 --> 00:00:13,083
+built together with Meridian's merchandising teams.
+
+4
+00:00:14,083 --> 00:00:19,064
+When we started, Meridian wasn't really forecasting demand. It was guessing.
+
+5
+00:00:19,514 --> 00:00:22,899
+Forecast accuracy was just 51%.
+
+6
+00:00:23,349 --> 00:00:29,623
+Nearly one in four products, 23% of SKUs, was out of stock every single week.
+
+7
+00:00:30,073 --> 00:00:35,834
+That cost Meridian AED 14.2 million in lost sales in just 12 months.
+
+8
+00:00:36,284 --> 00:00:39,941
+Empty shelves looked like a supply problem. They weren't.
+
+9
+00:00:39,941 --> 00:00:43,213
+The real problem was how demand was being forecast.
+
+10
+00:00:44,213 --> 00:00:45,869
+Here's how we proved it.
+
+11
+00:00:46,319 --> 00:00:51,577
+First, we sized the risk: what those weekly stock-outs were costing in lost sales.
+
+12
+00:00:52,027 --> 00:00:55,079
+Then we tested the obvious explanation.
+
+13
+00:00:55,079 --> 00:01:00,242
+Supply against orders was 99.6%, so what was ordered was arriving.
+
+14
+00:01:00,242 --> 00:01:03,215
+The problem was the orders themselves.
+
+15
+00:01:03,665 --> 00:01:08,446
+Next, we tested the forecasts behind those orders against actual sales.
+
+16
+00:01:08,446 --> 00:01:10,129
+That's where the gap was.
+
+17
+00:01:10,579 --> 00:01:13,549
+The root cause was feeler-based re-ordering.
+
+18
+00:01:13,549 --> 00:01:19,152
+Salespeople placed orders on gut feel, with no sales history, no seasonal patterns,
+
+19
+00:01:19,152 --> 00:01:21,514
+and systems that weren't connected.
+
+20
+00:01:22,514 --> 00:01:29,349
+So we replaced gut feel with a comprehensive demand-forecasting tool built on SAP,
+
+21
+00:01:29,349 --> 00:01:32,767
+with the potential to reach 96% accuracy.
+
+22
+00:01:33,217 --> 00:01:38,471
+It starts with Meridian's own SAP data: sales, stock and orders.
+
+23
+00:01:38,921 --> 00:01:43,629
+It analyses sales history and adjusts for seasonal variation.
+
+24
+00:01:44,079 --> 00:01:46,054
+It also handles new products.
+
+25
+00:01:46,054 --> 00:01:51,709
+Even with no sales history, they can be forecast and brought into the supply chain.
+
+26
+00:01:52,159 --> 00:01:58,099
+Finally, it recommends orders. Fast-moving, low-risk items move through quickly.
+
+27
+00:01:58,099 --> 00:02:02,109
+High-cost, high-risk or unusual orders go to a person.
+
+28
+00:02:02,109 --> 00:02:07,306
+Reviewing only those exceptions will cut ordering effort by about 75%.
+
+29
+00:02:07,806 --> 00:02:09,388
+We deployed in phases.
+
+30
+00:02:09,388 --> 00:02:15,142
+First we diagnosed the problem, then we designed the model and linked it to SAP.
+
+31
+00:02:15,592 --> 00:02:19,336
+We didn't ask Meridian to bet 42 stores on a promise.
+
+32
+00:02:19,336 --> 00:02:22,161
+We proved the gains in six stores first.
+
+33
+00:02:22,611 --> 00:02:24,819
+Then we rolled out to all 42.
+
+34
+00:02:24,819 --> 00:02:30,679
+End to end, the model was implemented, fine-tuned and stabilised in 25 weeks,
+
+35
+00:02:30,679 --> 00:02:33,343
+on schedule and without disruption.
+
+36
+00:02:33,793 --> 00:02:37,135
+That took strong backing from the Head of Supply Chain,
+
+37
+00:02:37,135 --> 00:02:39,565
+the General Manager and the store teams.
+
+38
+00:02:40,565 --> 00:02:42,909
+So, what does this mean for Meridian?
+
+39
+00:02:43,609 --> 00:02:49,707
+Forecast accuracy has climbed from 51% to 84% in the last six months.
+
+40
+00:02:49,707 --> 00:02:56,335
+The trend points to 90% in the next six months, and 96% over the long term.
+
+41
+00:02:56,785 --> 00:03:03,266
+Meridian has already recovered AED 11.3 million in the first two quarters.
+
+42
+00:03:03,266 --> 00:03:11,149
+Building on that, the potential is about AED 175 million in added revenue over five years.
+
+43
+00:03:11,949 --> 00:03:15,441
+Meridian stopped guessing demand. Now it knows.
