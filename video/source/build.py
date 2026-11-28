@@ -3,7 +3,7 @@
 Usage: python build.py [voice] [speed] [outname]
 Run with the TTS venv python (has kokoro_onnx, soundfile, numpy). python-pptx is imported from system python via subprocess.
 """
-import json, os, subprocess, sys, hashlib, shutil
+import json, os, re, subprocess, sys, hashlib, shutil
 import numpy as np, soundfile as sf
 
 D = os.path.dirname(os.path.abspath(__file__))
@@ -82,10 +82,6 @@ frames = [frame_for(s) for s in script]
 print("frames:", len(set(frames)), "unique")
 
 # ---------- 2. narration ----------
-from kokoro_onnx import Kokoro
-k = Kokoro(f"{D}/tts/kokoro-v1.0.onnx", f"{D}/tts/voices-v1.0.bin")
-lang = "en-gb" if VOICE[0] == "b" else "en-us"
-
 def trim(a, thr=0.004, pad=0.06):
     idx = np.where(np.abs(a) > thr)[0]
     if not len(idx): return a
@@ -93,7 +89,24 @@ def trim(a, thr=0.004, pad=0.06):
     return a[s:e]
 
 clips = []
-for i, s in enumerate(script):
+if VOICE == "clone":
+    # takes chosen by vc/genall.py (presenter's cloned voice); one file per step, 24 kHz mono
+    sel = json.load(open(f"{D}/vc/takes/selected.json"))
+    assert len(sel) == len(script), "selected takes do not match script steps"
+    for i, f in enumerate(sel):
+        a, sr = sf.read(f"{D}/vc/{f}", dtype="float32"); assert sr == SR
+        # equal-loudness per sentence so takes from different runs sit at one level
+        a = trim(a, thr=0.002, pad=0.12)
+        a = a / max(1e-6, np.sqrt((a ** 2).mean())) * 0.08
+        fi, fo = int(0.008 * SR), int(0.030 * SR)          # raised-cosine fades: no clicks at joins
+        a[:fi] *= 0.5 - 0.5 * np.cos(np.linspace(0, np.pi, fi))
+        a[-fo:] *= 0.5 + 0.5 * np.cos(np.linspace(0, np.pi, fo))
+        clips.append(a)
+else:
+    from kokoro_onnx import Kokoro
+    k = Kokoro(f"{D}/tts/kokoro-v1.0.onnx", f"{D}/tts/voices-v1.0.bin")
+    lang = "en-gb" if VOICE[0] == "b" else "en-us"
+for i, s in enumerate(script if VOICE != "clone" else []):
     f = f"{au_dir}/{i:02d}_{hashlib.md5(s['tts'].encode()).hexdigest()[:8]}.wav"
     if not os.path.exists(f):
         a, sr = k.create(s["tts"], voice=VOICE, speed=SPEED, lang=lang)
@@ -114,6 +127,11 @@ audio = np.concatenate(track)
 audio = audio / max(1e-6, np.abs(audio).max()) * 0.89
 sf.write(f"{D}/build/narration.wav", audio, SR)
 total = len(audio) / SR
+_m = subprocess.run(["ffmpeg", "-hide_banner", "-i", f"{D}/build/narration.wav", "-af",
+                     "highpass=f=60,ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+_I = float(re.findall(r"I:\s+(-?[0-9.]+) LUFS", _m)[-1])
+LN = f"volume={-16.0 - _I:.2f}dB,alimiter=limit=0.84:attack=1:release=60:level=disabled"
+print(f"narration integrated {_I:.1f} LUFS -> gain {-16.0 - _I:+.2f} dB")
 # visual segment boundaries: step i visible from (start_i) to (start_{i+1}); first one from 0
 trans = []
 for i in range(len(script) - 1):
@@ -136,14 +154,14 @@ for i, T in enumerate(trans):
     prev = f"x{i}"
 filt.append(f"[{prev}]fade=t=in:st=0:d=0.6,fade=t=out:st={total-0.8:.3f}:d=0.8[vout]")
 na = len(frames)
-filt.append(f"[{na}:a]loudnorm=I=-16:TP=-1.5:LRA=11,afade=t=out:st={total-0.8:.3f}:d=0.8,aresample=48000[aout]")
+filt.append(f"[{na}:a]highpass=f=60,{LN},afade=t=out:st={total-0.8:.3f}:d=0.8,aresample=48000[aout]")
 
 # ---------- 5. captions ----------
 def ts(x):
     h, r = divmod(x, 3600); m, s = divmod(r, 60)
     return f"{int(h):02d}:{int(m):02d}:{int(s):02d},{int(round((s - int(s)) * 1000)):03d}"
 
-def split_caption(text, start, dur, maxlen=90):
+def split_caption_old(text, start, dur, maxlen=90):
     # split long captions on sentence / clause boundaries, timed by character share
     import re
     parts = re.split(r"(?<=[.?!])\s+", text)
@@ -164,9 +182,66 @@ def split_caption(text, start, dur, maxlen=90):
         d = dur * len(c) / n; out.append((t0, t0 + d, c)); t0 += d
     return out
 
+import re, textwrap
+def chunks_of(text, maxlen=84):
+    out = []
+    for p in re.split(r"(?<=[.?!:])\s+", text):
+        while len(p) > maxlen:
+            cut = max(p.rfind(", ", 0, maxlen), p.rfind("; ", 0, maxlen))
+            if cut < 25: cut = p.rfind(" ", 0, maxlen)
+            out.append(p[:cut + 1].strip()); p = p[cut + 1:].strip()
+        if p: out.append(p)
+    merged = []
+    for c in out:
+        if merged and len(textwrap.wrap(merged[-1] + " " + c, 42)) <= 2: merged[-1] += " " + c
+        else: merged.append(c)
+    final = []
+    for c in merged:                      # hard rule: every cue fits on two 42-char lines
+        stack = [c]
+        while stack:
+            x = stack.pop(0)
+            if len(textwrap.wrap(x, 42)) <= 2: final.append(x); continue
+            mid = len(x) // 2
+            cands = [m.start() + 1 for m in re.finditer(r"[,;:] ", x)] or [m.start() for m in re.finditer(" ", x)]
+            cut = min(cands, key=lambda k: abs(k - mid))
+            stack[:0] = [x[:cut].strip(), x[cut:].strip()]
+    return final
+def pauses(a):
+    hop = int(0.01 * SR); fr = a[:len(a) // hop * hop].reshape(-1, hop)
+    db = 20 * np.log10(np.sqrt((fr ** 2).mean(1)) + 1e-9); thr = np.percentile(db, 90) - 30
+    q = db < thr; res = []; i = 0
+    while i < len(q):
+        if q[i]:
+            j = i
+            while j < len(q) and q[j]: j += 1
+            if j - i >= 8: res.append((i + j) / 2 * hop / SR)   # >= 80 ms dip: centre time
+            i = j
+        else: i += 1
+    return res
+def split_caption(text, start, a):
+    dur = len(a) / SR; cs = chunks_of(text)
+    if len(cs) == 1: return [(start, start + dur, cs[0])]
+    n = sum(len(c) for c in cs); P = pauses(a); b = [0.0]; acc = 0
+    for c in cs[:-1]:
+        acc += len(c); guess = dur * acc / n
+        near = [p for p in P if abs(p - guess) <= 1.3 and p > b[-1] + 0.6 and p < dur - 0.6]
+        b.append(min(near, key=lambda p: abs(p - guess)) if near else guess)
+    b.append(dur)
+    return [(start + b[k], start + b[k + 1], cs[k]) for k in range(len(cs))]
+def two_lines(c):
+    if len(c) <= 42: return c
+    # balanced break: both lines <= 42 chars, as equal as possible
+    sp = [m.start() for m in re.finditer(" ", c) if m.start() <= 42 and len(c) - m.start() - 1 <= 42]
+    if not sp: return "\n".join(textwrap.wrap(c, 42))
+    k = min(sp, key=lambda k: abs(k - len(c) / 2))
+    return c[:k] + "\n" + c[k + 1:]
 srt, n = [], 1
 for i, (s, a) in enumerate(zip(script, clips)):
-    for (a0, a1, c) in split_caption(s["caption"], starts[i], len(a) / SR):
+    cues = split_caption(s["caption"], starts[i], a)
+    nxt = starts[i + 1] - 0.05 if i + 1 < len(starts) else total - 0.3
+    cues[-1] = (cues[-1][0], max(cues[-1][1], nxt), cues[-1][2])
+    for (a0, a1, c) in cues:
+        c = two_lines(c)
         srt.append(f"{n}\n{ts(a0)} --> {ts(a1)}\n{c}\n"); n += 1
 open(f"{out_dir}/{OUT}.srt", "w").write("\n".join(srt))
 
@@ -177,6 +252,7 @@ cmd = ["ffmpeg", "-y", "-loglevel", "error", *inputs, "-i", f"{D}/build/narratio
        "-c:a", "aac", "-b:a", "192k", "-c:s", "mov_text", "-metadata:s:s:0", "language=eng",
        "-movflags", "+faststart", "-t", f"{total:.3f}", f"{out_dir}/{OUT}.mp4"]
 subprocess.run(cmd, check=True)
+subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{out_dir}/{OUT}.mp4", "-map", "0:a", "-c", "copy", f"{out_dir}/{OUT}.m4a"], check=True)
 json.dump({"voice": VOICE, "speed": SPEED, "total": total, "starts": starts, "seg": seg, "frames": frames},
           open(f"{out_dir}/{OUT}.timeline.json", "w"), indent=1)
 print(f"done: {out_dir}/{OUT}.mp4  {total:.1f}s")

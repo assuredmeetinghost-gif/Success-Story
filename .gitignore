@@ -1,0 +1,9 @@
+# Never commit voice data from the presenter (recordings, prompts, cloned takes)
+video/**/*.wav
+video/**/*.m4a
+video/**/*.mp3
+*_Your_Voice*
+video/source/voice-clone/prompts/
+video/source/voice-clone/takes/
+video/source/voice-clone/asr.json
+!video/voice-samples/*.m4a

@@ -94,8 +94,8 @@
     5
    ],
    "pause": 0.45,
-   "caption": "First, we sized the risk: what those weekly stock-outs were costing in lost sales.",
-   "tts": "First, we sized the risk: what those weekly stock-outs were costing in lost sales."
+   "caption": "First, we measured the risk: what those weekly stockouts were costing in lost sales.",
+   "tts": "First, we measured the risk: what those weekly stockouts were costing in lost sales."
   },
   {
    "slide": 3,
@@ -141,8 +141,8 @@
    "slide": 3,
    "show": "all",
    "pause": 1.0,
-   "caption": "The root cause was feeler-based re-ordering. Salespeople placed orders on gut feel, with no sales history, no seasonal patterns, and systems that weren't connected.",
-   "tts": "The root cause was feeler-based re-ordering. Salespeople placed orders on gut feel, with no sales history, no seasonal patterns, and systems that weren't connected."
+   "caption": "The root cause was feeler-based re-ordering: orders were placed without sales history, without seasonal patterns, and on systems that weren't connected.",
+   "tts": "The root cause was feeler-based re-ordering: orders were placed without sales history, without seasonal patterns, and on systems that weren't connected."
   },
   {
    "slide": 4,
@@ -151,8 +151,8 @@
     1
    ],
    "pause": 0.45,
-   "caption": "So we replaced gut feel with a comprehensive demand-forecasting tool built on SAP, with the potential to reach 96% accuracy.",
-   "tts": "So we replaced gut feel with a comprehensive demand forecasting tool built on SAP, with the potential to reach ninety-six percent accuracy."
+   "caption": "So we replaced feeler-based ordering with a comprehensive demand-forecasting tool built on SAP, with the potential to reach 96% accuracy.",
+   "tts": "So we replaced feeler-based ordering with a comprehensive demand forecasting tool built on SAP, with the potential to reach ninety-six percent accuracy."
   },
   {
    "slide": 4,
@@ -165,8 +165,8 @@
     6
    ],
    "pause": 0.45,
-   "caption": "It starts with Meridian's own SAP data: sales, stock and orders.",
-   "tts": "It starts with Meridian's own SAP data: sales, stock, and orders."
+   "caption": "It starts with the data Meridian already holds in SAP: sales, stock and orders.",
+   "tts": "It starts with the data Meridian already holds in SAP: sales, stock, and orders."
   },
   {
    "slide": 4,
@@ -187,8 +187,8 @@
     14
    ],
    "pause": 0.45,
-   "caption": "It analyses sales history and adjusts for seasonal variation.",
-   "tts": "It analyses sales history and adjusts for seasonal variation."
+   "caption": "It analyses sales history and accounts for seasonal variation.",
+   "tts": "It analyses sales history and accounts for seasonal variation."
   },
   {
    "slide": 4,
@@ -320,22 +320,22 @@
     32
    ],
    "pause": 0.45,
-   "caption": "We didn't ask Meridian to bet 42 stores on a promise. We proved the gains in six stores first.",
-   "tts": "We didn't ask Meridian to bet forty-two stores on a promise. We proved the gains in six stores first."
+   "caption": "We piloted it in six stores first.",
+   "tts": "We piloted it in six stores first."
   },
   {
    "slide": 4,
    "show": "all",
    "pause": 0.45,
-   "caption": "Then we rolled out to all 42. End to end, the model was implemented, fine-tuned and stabilised in 25 weeks, on schedule and without disruption.",
-   "tts": "Then we rolled out to all forty-two. End to end, the model was implemented, fine-tuned and stabilised in twenty-five weeks, on schedule and without disruption."
+   "caption": "Then we rolled out to all 42 stores. End to end, the model was implemented and stabilised in 25 weeks, on schedule and without disruption.",
+   "tts": "Then we rolled out to all forty-two stores. End to end, the model was implemented and stabilised in twenty-five weeks, on schedule and without disruption."
   },
   {
    "slide": 4,
    "show": "all",
    "pause": 1.0,
-   "caption": "That took strong backing from the Head of Supply Chain, the General Manager and the store teams.",
-   "tts": "That took strong backing from the Head of Supply Chain, the General Manager, and the store teams."
+   "caption": "That took strong backing from the Head of Supply Chain, the General Manager, and the field and retail teams.",
+   "tts": "That took strong backing from the Head of Supply Chain, the General Manager, and the field and retail teams."
   },
   {
    "slide": 5,
@@ -356,15 +356,22 @@
     5
    ],
    "pause": 0.45,
-   "caption": "Forecast accuracy has climbed from 51% to 84% in the last six months. The trend points to 90% in the next six months, and 96% over the long term.",
-   "tts": "Forecast accuracy has climbed from fifty-one to eighty-four percent in the last six months. The trend points to ninety percent in the next six months, and ninety-six percent over the long term."
+   "caption": "Forecast accuracy has climbed from 51% to 84% in the last six months, and the trend clearly points to 96% or above.",
+   "tts": "Forecast accuracy has climbed from fifty-one to eighty-four percent in the last six months, and the trend clearly points to ninety-six percent or above."
+  },
+  {
+   "slide": 5,
+   "show": "all",
+   "pause": 0.45,
+   "caption": "At 96%, the potential averages about 35 million a year in added revenue.",
+   "tts": "At ninety-six percent, the potential averages about thirty-five million a year in added revenue."
   },
   {
    "slide": 5,
    "show": "all",
    "pause": 0.8,
-   "caption": "Meridian has already recovered AED 11.3 million in the first two quarters. Building on that, the potential is about AED 175 million in added revenue over five years.",
-   "tts": "Meridian has already recovered eleven point three million deerhams in the first two quarters. Building on that, the potential is about one hundred and seventy-five million deerhams in added revenue over five years."
+   "caption": "That is around 175 million over five years, assuming the rest of the business holds steady.",
+   "tts": "That is around one hundred and seventy-five million over five years, assuming the rest of the business holds steady."
   },
   {
    "slide": 5,
