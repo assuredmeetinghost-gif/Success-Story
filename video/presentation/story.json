@@ -1,0 +1,365 @@
+{
+ "_doc": "Presenter-style talk. scene = slide on screen (end = title slide again). cue: b.* = click build; laser.<elementId> = pointer moves to element; laser.off = pointer lowered. name@word^pre anchors a cue to a spoken word, pre seconds early. pause = silence after the line.",
+ "beats": [
+  {
+   "scene": "title",
+   "cue": [],
+   "pause": 0.51,
+   "say": "Hello everyone, and thank you for your time."
+  },
+  {
+   "scene": "title",
+   "cue": [],
+   "pause": 0.51,
+   "say": "Today I'd like to take you through the status of the demand forecasting initiative we've been leading at Meridian."
+  },
+  {
+   "scene": "title",
+   "cue": [],
+   "pause": 0.51,
+   "say": "In short, Meridian has stopped guessing demand. Over the next few minutes, I'll show you how we got there, and what it means for the business."
+  },
+  {
+   "scene": "title",
+   "cue": [
+    "laser.t-sub@twenty-five^0.4"
+   ],
+   "pause": 0.94,
+   "say": "This was a twenty-five week programme, built together with Meridian's own teams.",
+   "cap": "This was a 25-week programme, built together with Meridian's own teams."
+  },
+  {
+   "scene": "problem",
+   "cue": [
+    "laser.off"
+   ],
+   "pause": 0.42,
+   "say": "Let's start with where Meridian was."
+  },
+  {
+   "scene": "problem",
+   "cue": [],
+   "pause": 0.51,
+   "say": "Put simply, demand wasn't being forecast. It was being guessed. And three numbers show what that meant for the business."
+  },
+  {
+   "scene": "problem",
+   "cue": [
+    "b.p1",
+    "laser.p-n1@fifty-one^0.5"
+   ],
+   "pause": 0.68,
+   "say": "First, forecast accuracy was just fifty-one percent.",
+   "cap": "First, forecast accuracy was just 51%."
+  },
+  {
+   "scene": "problem",
+   "cue": [
+    "b.p2",
+    "laser.p-n2@twenty-three^0.5"
+   ],
+   "pause": 0.68,
+   "say": "Second, close to twenty-three percent of products were out of stock every week. That's nearly one in four.",
+   "cap": "Second, close to 23% of products were out of stock every week. That's nearly one in four."
+  },
+  {
+   "scene": "problem",
+   "cue": [
+    "b.p3",
+    "laser.p-n3@fourteen^0.5"
+   ],
+   "pause": 0.77,
+   "say": "And third, Meridian lost fourteen point two million dirhams in sales over twelve months.",
+   "cap": "And third, Meridian lost AED 14.2 million in sales over twelve months."
+  },
+  {
+   "scene": "problem",
+   "cue": [
+    "laser.off"
+   ],
+   "pause": 0.51,
+   "say": "Now, when shelves are empty, the natural assumption is that it's a supply problem."
+  },
+  {
+   "scene": "problem",
+   "cue": [
+    "b.pbehind",
+    "laser.p-behind-b@wasn't^0.6"
+   ],
+   "pause": 1.02,
+   "say": "As you can see at the bottom of the slide, it wasn't. The problem was demand forecasting, and the re-ordering that depended on it."
+  },
+  {
+   "scene": "diagnosis",
+   "cue": [
+    "laser.off"
+   ],
+   "pause": 0.51,
+   "say": "So how did we reach that conclusion? We worked through it in four steps."
+  },
+  {
+   "scene": "diagnosis",
+   "cue": [
+    "b.d1",
+    "laser.card0t"
+   ],
+   "pause": 0.51,
+   "say": "First, we estimated the risk: what those empty shelves were costing in lost sales."
+  },
+  {
+   "scene": "diagnosis",
+   "cue": [
+    "b.d2a",
+    "laser.card1l"
+   ],
+   "pause": 0.59,
+   "say": "Second, we tested the obvious explanation. If supply were the problem, orders would be arriving short."
+  },
+  {
+   "scene": "diagnosis",
+   "cue": [
+    "b.d2b",
+    "laser.card1n@ninety-nine^0.5"
+   ],
+   "pause": 0.59,
+   "say": "They weren't. Supply against orders was ninety-nine point six percent. Almost everything Meridian ordered arrived.",
+   "cap": "They weren't. Supply against orders was 99.6%. Almost everything Meridian ordered arrived."
+  },
+  {
+   "scene": "diagnosis",
+   "cue": [
+    "b.d3",
+    "laser.card2t@Third^0.1",
+    "laser.card2n@fifty-one^0.5"
+   ],
+   "pause": 0.59,
+   "say": "Third, we compared the forecasts behind those orders with actual sales. That's where we found the gap: the fifty-one percent you saw on the previous slide.",
+   "cap": "Third, we compared the forecasts behind those orders with actual sales. That's where we found the gap: the 51% you saw on the previous slide."
+  },
+  {
+   "scene": "diagnosis",
+   "cue": [
+    "b.d4",
+    "laser.card3t"
+   ],
+   "pause": 0.51,
+   "say": "And fourth, the root cause: feeler-based re-ordering."
+  },
+  {
+   "scene": "diagnosis",
+   "cue": [
+    "laser.card3b@without sales^0.3"
+   ],
+   "pause": 0.51,
+   "say": "Orders were placed without sales history, without seasonal patterns, and on systems that weren't connected to each other."
+  },
+  {
+   "scene": "diagnosis",
+   "cue": [
+    "laser.off"
+   ],
+   "pause": 1.02,
+   "say": "I want to be clear: this was a process problem, not a people problem. The teams simply had nothing better than instinct to work with."
+  },
+  {
+   "scene": "solution",
+   "cue": [],
+   "pause": 0.42,
+   "say": "That brings me to the solution: we replaced instinct with evidence."
+  },
+  {
+   "scene": "solution",
+   "cue": [
+    "laser.s-96@ninety-six^0.6"
+   ],
+   "pause": 0.59,
+   "say": "We built a comprehensive demand forecasting tool on S A P, with the potential to reach ninety-six percent accuracy.",
+   "cap": "We built a comprehensive demand forecasting tool on SAP, with the potential to reach 96% accuracy."
+  },
+  {
+   "scene": "solution",
+   "cue": [
+    "b.n1",
+    "laser.node0"
+   ],
+   "pause": 0.42,
+   "say": "The top row shows what the tool does. It starts with Meridian's own S A P data: sales, stock, and orders.",
+   "cap": "The top row shows what the tool does. It starts with Meridian's own SAP data: sales, stock, and orders."
+  },
+  {
+   "scene": "solution",
+   "cue": [
+    "b.n2",
+    "laser.node1"
+   ],
+   "pause": 0.51,
+   "say": "It studies the sales history."
+  },
+  {
+   "scene": "solution",
+   "cue": [
+    "b.n3",
+    "laser.node2"
+   ],
+   "pause": 0.51,
+   "say": "It adjusts for seasonal variation."
+  },
+  {
+   "scene": "solution",
+   "cue": [
+    "b.n4",
+    "laser.node3"
+   ],
+   "pause": 0.51,
+   "say": "And it handles new products, even when there's no history to go on, so they can be forecast and brought into the supply chain."
+  },
+  {
+   "scene": "solution",
+   "cue": [
+    "b.n5",
+    "laser.node4"
+   ],
+   "pause": 0.51,
+   "say": "Finally, it recommends the order. Fast-moving, low-risk items move quickly through. Higher-cost or higher-risk items, and unusual orders, go to a person for approval."
+  },
+  {
+   "scene": "solution",
+   "cue": [
+    "laser.off"
+   ],
+   "pause": 0.68,
+   "say": "Because people only review the exceptions, we expect ordering effort to fall by about seventy-five percent.",
+   "cap": "Because people only review the exceptions, we expect ordering effort to fall by about 75%."
+  },
+  {
+   "scene": "solution",
+   "cue": [
+    "b.ph12",
+    "laser.ph0",
+    "laser.ph1@designed^0.8"
+   ],
+   "pause": 0.35,
+   "say": "The bottom row shows how we deployed it. We diagnosed the root cause, then designed the model and its link to S A P.",
+   "cap": "The bottom row shows how we deployed it. We diagnosed the root cause, then designed the model and its link to SAP."
+  },
+  {
+   "scene": "solution",
+   "cue": [
+    "b.ph3",
+    "laser.ph2"
+   ],
+   "pause": 0.35,
+   "say": "Next, we piloted the tool in six stores."
+  },
+  {
+   "scene": "solution",
+   "cue": [
+    "b.ph4",
+    "laser.ph3"
+   ],
+   "pause": 0.51,
+   "say": "And then we rolled it out across forty-two stores.",
+   "cap": "And then we rolled it out across 42 stores."
+  },
+  {
+   "scene": "solution",
+   "cue": [
+    "b.banner",
+    "laser.s-banner"
+   ],
+   "pause": 0.59,
+   "say": "In twenty-five weeks, the model was implemented, fine-tuned, and stabilized, on schedule, and without any hiccups.",
+   "cap": "In 25 weeks, the model was implemented, fine-tuned, and stabilized, on schedule, and without any hiccups."
+  },
+  {
+   "scene": "solution",
+   "cue": [
+    "laser.off"
+   ],
+   "pause": 1.02,
+   "say": "And I'd like to thank the people who made that possible: the Head of Supply Chain, the General Manager, and the field and retail teams."
+  },
+  {
+   "scene": "impact",
+   "cue": [],
+   "pause": 0.59,
+   "say": "So, what does this mean for Meridian?"
+  },
+  {
+   "scene": "impact",
+   "cue": [
+    "b.lchart",
+    "laser.lm0@fifty-one^0.4",
+    "laser.lm3@eighty-four^0.5"
+   ],
+   "pause": 0.51,
+   "say": "On the left is forecast accuracy. We started at fifty-one percent. Through the pilot and the rollout, it climbed steadily, and today it stands at eighty-four percent.",
+   "cap": "On the left is forecast accuracy. We started at 51%. Through the pilot and the rollout, it climbed steadily, and today it stands at 84%."
+  },
+  {
+   "scene": "impact",
+   "cue": [],
+   "pause": 0.51,
+   "say": "That's an improvement of thirty-three points in about six months.",
+   "cap": "That's an improvement of 33 points in about six months."
+  },
+  {
+   "scene": "impact",
+   "cue": [
+    "b.lproj",
+    "laser.pm1@ninety-six^0.5"
+   ],
+   "pause": 0.68,
+   "say": "And the trend clearly shows it can go higher, to ninety-six percent or above.",
+   "cap": "And the trend clearly shows it can go higher, to 96% or above."
+  },
+  {
+   "scene": "impact",
+   "cue": [
+    "b.bars",
+    "laser.i-t2@right^0.2",
+    "laser.off@level^0.2"
+   ],
+   "pause": 0.51,
+   "say": "On the right, you can see what that could be worth. At that level of accuracy, the potential added revenue is about thirty-five million dirhams a year.",
+   "cap": "On the right, you can see what that could be worth. At that level of accuracy, the potential added revenue is about AED 35 million a year."
+  },
+  {
+   "scene": "impact",
+   "cue": [
+    "laser.i-t2tot@one hundred^0.5",
+    "laser.i-175@headline^0.7"
+   ],
+   "pause": 1.02,
+   "say": "Over five years, assuming the rest of the business holds steady, that is a potential one hundred and seventy-five million dirhams, the number you see in the headline.",
+   "cap": "Over five years, assuming the rest of the business holds steady, that is a potential AED 175 million, the number you see in the headline."
+  },
+  {
+   "scene": "impact",
+   "cue": [
+    "laser.off"
+   ],
+   "pause": 0.85,
+   "say": "So, to sum up. The problem was demand forecasting, not supply. The tool is now in place across forty-two stores. Accuracy stands at eighty-four percent, with the potential to reach ninety-six percent.",
+   "cap": "So, to sum up. The problem was demand forecasting, not supply. The tool is now in place across 42 stores. Accuracy stands at 84%, with the potential to reach 96%."
+  },
+  {
+   "scene": "impact",
+   "cue": [],
+   "pause": 0.51,
+   "say": "As I said at the start, Meridian has stopped guessing demand."
+  },
+  {
+   "scene": "impact",
+   "cue": [],
+   "pause": 0.85,
+   "say": "And that's where the initiative stands today."
+  },
+  {
+   "scene": "impact",
+   "cue": [],
+   "pause": 2.12,
+   "say": "Thank you."
+  }
+ ]
+}
