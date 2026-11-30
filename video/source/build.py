@@ -152,7 +152,7 @@ for i, T in enumerate(trans):
     kind = "fade"
     filt.append(f"[{prev}][v{i+1}]xfade=transition={kind}:duration={T}:offset={off - 0 :.3f}[x{i}]")
     prev = f"x{i}"
-filt.append(f"[{prev}]fade=t=in:st=0:d=0.6,fade=t=out:st={total-0.8:.3f}:d=0.8[vout]")
+filt.append(f"[{prev}]fade=t=in:st=0:d=0.6,fade=t=out:st={total-0.8:.3f}:d=0.8,format=yuv420p[vout]")
 na = len(frames)
 filt.append(f"[{na}:a]highpass=f=60,{LN},afade=t=out:st={total-0.8:.3f}:d=0.8,aresample=48000[aout]")
 
@@ -249,6 +249,7 @@ cmd = ["ffmpeg", "-y", "-loglevel", "error", *inputs, "-i", f"{D}/build/narratio
        "-i", f"{out_dir}/{OUT}.srt",
        "-filter_complex", ";".join(filt), "-map", "[vout]", "-map", "[aout]", "-map", f"{na+1}:s",
        "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-tune", "stillimage", "-r", str(FPS),
+       "-pix_fmt", "yuv420p", "-profile:v", "high", "-level:v", "4.1", "-ac", "2",
        "-c:a", "aac", "-b:a", "192k", "-c:s", "mov_text", "-metadata:s:s:0", "language=eng",
        "-movflags", "+faststart", "-t", f"{total:.3f}", f"{out_dir}/{OUT}.mp4"]
 subprocess.run(cmd, check=True)
