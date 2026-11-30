@@ -1,0 +1,346 @@
+{
+ "_doc": "Beats in order. scene = which slide scene is on screen. cue = animation(s) fired when the beat starts. say = spoken text; cap = caption (defaults to say). pause = seconds of silence after the beat. Facts only from deck, notes, and presenter recording.",
+ "beats": [
+  {
+   "scene": "title",
+   "cue": [
+    "title.in"
+   ],
+   "pause": 1,
+   "say": "Store after store. Shelf after shelf. And every re-order, a decision."
+  },
+  {
+   "scene": "title",
+   "cue": [
+    "title.feel"
+   ],
+   "pause": 1.3,
+   "say": "At Meridian, those decisions were being made by feel, not by data."
+  },
+  {
+   "scene": "title",
+   "cue": [
+    "title.headline"
+   ],
+   "pause": 1,
+   "say": "This is the story of how Meridian stopped guessing demand."
+  },
+  {
+   "scene": "title",
+   "cue": [
+    "title.sub"
+   ],
+   "pause": 2.4,
+   "say": "A twenty-five week turnaround, built together with Meridian's own teams.",
+   "cap": "A 25-week turnaround, built together with Meridian's own teams."
+  },
+  {
+   "scene": "problem",
+   "cue": [
+    "problem.kicker",
+    "problem.headline"
+   ],
+   "pause": 1.0,
+   "say": "Guessing had a price. Three numbers show just how high."
+  },
+  {
+   "scene": "problem",
+   "cue": [
+    "problem.s1"
+   ],
+   "pause": 1.8,
+   "say": "First, forecast accuracy. Just fifty-one percent.",
+   "cap": "First, forecast accuracy. Just 51%."
+  },
+  {
+   "scene": "problem",
+   "cue": [
+    "problem.s2@twenty-three^1.9"
+   ],
+   "pause": 1.2,
+   "say": "Second, availability. Every week, close to twenty-three percent of products were out of stock. Nearly one in four.",
+   "cap": "Second, availability. Every week, close to 23% of products were out of stock. Nearly one in four."
+  },
+  {
+   "scene": "problem",
+   "cue": [
+    "problem.s3"
+   ],
+   "pause": 2.2,
+   "say": "And third, the cost. Fourteen point two million dirhams in lost sales. In just twelve months.",
+   "cap": "And third, the cost. AED 14.2 million in lost sales. In just twelve months."
+  },
+  {
+   "scene": "problem",
+   "cue": [],
+   "pause": 1.3,
+   "say": "Empty shelves looked like a supply problem. That was the obvious suspect."
+  },
+  {
+   "scene": "problem",
+   "cue": [
+    "problem.behind"
+   ],
+   "pause": 3.0,
+   "say": "It was the wrong one. The real problem was demand forecasting, and the re-ordering built on it."
+  },
+  {
+   "scene": "diagnosis",
+   "cue": [
+    "diag.kicker"
+   ],
+   "pause": 1,
+   "say": "How did we know? We worked it through in four steps."
+  },
+  {
+   "scene": "diagnosis",
+   "cue": [
+    "diag.c1"
+   ],
+   "pause": 1.0,
+   "say": "First, we sized the risk: what those empty shelves were costing in lost sales."
+  },
+  {
+   "scene": "diagnosis",
+   "cue": [
+    "diag.c2"
+   ],
+   "pause": 0.9,
+   "say": "Then we tested the obvious explanation. If supply were the problem, orders would be arriving short."
+  },
+  {
+   "scene": "diagnosis",
+   "cue": [
+    "diag.c2b@ninety-nine^2.2"
+   ],
+   "pause": 1.4,
+   "say": "They weren't. Supply against orders stood at ninety-nine point six percent. Almost everything Meridian ordered arrived.",
+   "cap": "They weren't. Supply against orders stood at 99.6%. Almost everything Meridian ordered arrived."
+  },
+  {
+   "scene": "diagnosis",
+   "cue": [
+    "diag.c3"
+   ],
+   "pause": 1.2,
+   "say": "That left one suspect: the orders themselves. Next, we compared the forecasts behind them with actual sales. That is where the gap was."
+  },
+  {
+   "scene": "diagnosis",
+   "cue": [],
+   "pause": 1.0,
+   "say": "And what was the root cause?"
+  },
+  {
+   "scene": "diagnosis",
+   "cue": [
+    "diag.c4"
+   ],
+   "pause": 1,
+   "say": "Feeler-based re-ordering. There was no science behind the orders. They were placed on systems that were not connected, without sales history, and without seasonal patterns."
+  },
+  {
+   "scene": "diagnosis",
+   "cue": [
+    "diag.all",
+    "diag.headline"
+   ],
+   "pause": 3.0,
+   "say": "The problem was the process, not the people. It gave the teams nothing better than instinct."
+  },
+  {
+   "scene": "solution",
+   "cue": [
+    "sol.kicker",
+    "sol.headline"
+   ],
+   "pause": 1.2,
+   "say": "So we replaced instinct with evidence. We built a comprehensive demand forecasting tool on S A P, with the potential to reach ninety-six percent accuracy.",
+   "cap": "So we replaced instinct with evidence. We built a comprehensive demand forecasting tool on SAP, with the potential to reach 96% accuracy."
+  },
+  {
+   "scene": "solution",
+   "cue": [
+    "sol.n1"
+   ],
+   "pause": 0.7,
+   "say": "It starts with Meridian's own S A P data: sales, stock, and orders.",
+   "cap": "It starts with Meridian's own SAP data: sales, stock, and orders."
+  },
+  {
+   "scene": "solution",
+   "cue": [
+    "sol.n2"
+   ],
+   "pause": 0.7,
+   "say": "It studies the sales history."
+  },
+  {
+   "scene": "solution",
+   "cue": [
+    "sol.n3"
+   ],
+   "pause": 0.7,
+   "say": "It adjusts for seasonal variation."
+  },
+  {
+   "scene": "solution",
+   "cue": [
+    "sol.n4"
+   ],
+   "pause": 0.9,
+   "say": "And for new products, with no history to go on, it can still forecast demand, and bring them into the supply chain."
+  },
+  {
+   "scene": "solution",
+   "cue": [
+    "sol.n5"
+   ],
+   "pause": 0.9,
+   "say": "Then it recommends the order. Fast-moving, low-risk items move quickly through. Higher-cost or higher-risk items, and unusual orders, go to a person for approval."
+  },
+  {
+   "scene": "solution",
+   "cue": [
+    "sol.effort@seventy-five^0.4"
+   ],
+   "pause": 2.2,
+   "say": "Because people review only the exceptions, ordering effort is expected to fall by about seventy-five percent.",
+   "cap": "Because people review only the exceptions, ordering effort is expected to fall by about 75%."
+  },
+  {
+   "scene": "solution",
+   "cue": [
+    "sol.p12"
+   ],
+   "pause": 0.8,
+   "say": "We did not switch it on overnight. We diagnosed the root cause, then designed the model and its link to S A P.",
+   "cap": "We did not switch it on overnight. We diagnosed the root cause, then designed the model and its link to SAP."
+  },
+  {
+   "scene": "solution",
+   "cue": [
+    "sol.p3"
+   ],
+   "pause": 0.7,
+   "say": "Next, we piloted the tool in six stores."
+  },
+  {
+   "scene": "solution",
+   "cue": [
+    "sol.p4"
+   ],
+   "pause": 0.9,
+   "say": "Then we rolled it out to all forty-two.",
+   "cap": "Then we rolled it out to all 42."
+  },
+  {
+   "scene": "solution",
+   "cue": [
+    "sol.banner"
+   ],
+   "pause": 1.0,
+   "say": "In twenty-five weeks, the model was implemented, fine-tuned, and stabilized. It was delivered on the timeline we committed to, without a hitch.",
+   "cap": "In 25 weeks, the model was implemented, fine-tuned, and stabilized. It was delivered on the timeline we committed to, without a hitch."
+  },
+  {
+   "scene": "solution",
+   "cue": [
+    "sol.credits"
+   ],
+   "pause": 2.6,
+   "say": "It was a truly coordinated effort, and only possible because of the people behind it. The Head of Supply Chain. The General Manager. And the field and retail teams."
+  },
+  {
+   "scene": "impact",
+   "cue": [
+    "imp.kicker"
+   ],
+   "pause": 1.4,
+   "say": "So. What does this mean, for Meridian?",
+   "cap": "So, what does this mean for Meridian?"
+  },
+  {
+   "scene": "impact",
+   "cue": [
+    "imp.line.achieved"
+   ],
+   "pause": 1.2,
+   "say": "Forecast accuracy started at fifty-one percent. Through the pilot and the rollout, it climbed, step by step. Today, it stands at eighty-four percent.",
+   "cap": "Forecast accuracy started at 51%. Through the pilot and the rollout, it climbed, step by step. Today, it stands at 84%."
+  },
+  {
+   "scene": "impact",
+   "cue": [
+    "imp.delta"
+   ],
+   "pause": 1.8,
+   "say": "That is a jump of thirty-three points, in just six months.",
+   "cap": "That is a jump of 33 points, in just six months."
+  },
+  {
+   "scene": "impact",
+   "cue": [
+    "imp.line.projected"
+   ],
+   "pause": 1.6,
+   "say": "And the trend clearly shows it can go higher: to ninety-six percent, or above.",
+   "cap": "And the trend clearly shows it can go higher: to 96%, or above."
+  },
+  {
+   "scene": "impact",
+   "cue": [
+    "imp.bars",
+    "imp.avg"
+   ],
+   "pause": 1.2,
+   "say": "At that level, the potential added revenue is about thirty-five million a year.",
+   "cap": "At that level, the potential added revenue is about 35 million a year."
+  },
+  {
+   "scene": "impact",
+   "cue": [
+    "imp.headline",
+    "imp.total@one hundred^0.1"
+   ],
+   "pause": 3.2,
+   "say": "Over five years, assuming the rest of the business holds steady, that is a potential one hundred and seventy-five million dirhams.",
+   "cap": "Over five years, assuming the rest of the business holds steady, that is a potential AED 175 million."
+  },
+  {
+   "scene": "close",
+   "cue": [
+    "close.in"
+   ],
+   "pause": 1.4,
+   "say": "From fifty-one percent, to eighty-four percent. From instinct, to evidence.",
+   "cap": "From 51%, to 84%. From instinct, to evidence."
+  },
+  {
+   "scene": "close",
+   "cue": [
+    "close.line"
+   ],
+   "pause": 1.3,
+   "say": "Meridian stopped guessing demand."
+  },
+  {
+   "scene": "close",
+   "cue": [
+    "close.final1"
+   ],
+   "pause": 0.9,
+   "say": "Now...",
+   "cap": "Now,"
+  },
+  {
+   "scene": "close",
+   "cue": [
+    "close.final2"
+   ],
+   "pause": 3.6,
+   "say": "it knows.",
+   "cap": "it knows."
+  }
+ ]
+}

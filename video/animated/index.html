@@ -1,0 +1,322 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Meridian animated</title>
+<style>
+@font-face{font-family:SG;font-weight:700;src:url(fonts/fontsource-space-grotesk-5.1.0/files/space-grotesk-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:SG;font-weight:500;src:url(fonts/fontsource-space-grotesk-5.1.0/files/space-grotesk-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:IN;font-weight:400;src:url(fonts/fontsource-inter-5.1.0/files/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:IN;font-weight:600;src:url(fonts/fontsource-inter-5.1.0/files/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:IN;font-weight:700;src:url(fonts/fontsource-inter-5.1.0/files/inter-latin-700-normal.woff2) format('woff2')}
+:root{--navy:#12202E;--ink:#1B2733;--cream:#F6F4EF;--amber:#9A5B12;--gold:#E8A33D;--grey:#4A5568;--rule:#CFC8BA;--sand:#F1DDB8;--sub:#BFCAD6;--amberline:#B9701A}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
+#stage{position:absolute;inset:0;background:var(--cream);overflow:hidden}
+section{position:absolute;inset:0;opacity:0;will-change:opacity,transform}
+.navy{background:var(--navy)} .cream{background:var(--cream)}
+.abs{position:absolute}
+.kicker{font:700 24px/1 IN;color:var(--amber);letter-spacing:3.4px;white-space:nowrap}
+.h36{font:700 72px/79.2px SG;color:var(--ink)}
+.w{display:inline-block;will-change:transform,opacity}
+.rule{position:absolute;height:4px;background:var(--ink);transform-origin:left center}
+.stat{font:700 96px/1 SG;color:var(--navy);white-space:nowrap;font-variant-numeric:tabular-nums}
+.lab{font:400 32px/1.25 IN;color:var(--grey)}
+.bar{position:absolute;background:var(--navy);color:var(--cream);font:400 32px/1.3 IN}
+.bar b{color:var(--gold);font-weight:700}
+.clabel{font:700 24px/1 IN;color:var(--amber);letter-spacing:3.4px}
+.ctitle{font:700 34px/1.18 SG;color:var(--navy)}
+.cbody{font:400 32px/1.35 IN;color:var(--grey)}
+.cap13b{font:700 26px/1.25 IN;color:var(--ink);text-align:center}
+.cap13{font:400 26px/1.25 IN;color:var(--grey);text-align:center}
+.node{position:absolute;width:100.8px;height:100.8px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center}
+.node img{width:49px;height:49px}
+.ring{position:absolute;border-radius:50%;border:4px solid var(--gold);opacity:0}
+.chev{position:absolute;height:118px;display:flex;align-items:center;color:var(--cream)}
+.chev .t1{font:700 30px/1.15 IN;color:var(--cream)} .chev .t2{font:400 24px/1.2 IN}
+.small{font:700 24px/1 IN;letter-spacing:2.9px;color:var(--grey)}
+.foot{font:400 24px/1.3 IN;color:var(--grey)}
+svg text{font-family:IN}
+</style></head>
+<body><div id="stage">
+
+<!-- ===== TITLE (slide 1) ===== -->
+<section id="s-title" class="navy">
+  <div id="dots" class="abs" style="left:128px;top:820px;width:1680px;height:120px"></div>
+  <div id="t-rule" class="abs" style="left:128px;top:150px;width:120px;height:5px;background:var(--gold);transform-origin:left"></div>
+  <div id="t-head" class="abs" style="left:128px;top:193px;width:1545px;font:700 96px/100.8px SG;color:var(--cream)">Meridian stopped guessing demand — and got its sales back</div>
+  <div id="t-sub" class="abs" style="left:128px;top:531px;width:1339px;font:400 32px/1.4 IN;color:var(--sub)">A 25-week demand-forecasting turnaround, built with Meridian’s merchandising teams</div>
+</section>
+
+<!-- ===== PROBLEM (slide 2) ===== -->
+<section id="s-problem" class="cream">
+  <div id="p-kick" class="abs kicker" style="left:128px;top:128px">1 · THE PROBLEM</div>
+  <div id="p-head" class="abs h36" style="left:128px;top:189px;width:1647px">Meridian was guessing demand and losing AED&nbsp;14.2M a year due to unavailability</div>
+  <div id="p-r1" class="rule" style="left:128px;top:549px;width:523px"></div>
+  <div id="p-n1" class="abs stat" style="left:128px;top:578px">51%</div>
+  <div id="p-l1" class="abs lab" style="left:128px;top:697px;width:531px">forecast accuracy</div>
+  <div id="p-r2" class="rule" style="left:698px;top:549px;width:523px"></div>
+  <div id="p-n2" class="abs stat" style="left:698px;top:578px">23%</div>
+  <div id="p-l2" class="abs lab" style="left:698px;top:697px;width:531px">of SKUs out of stock every week</div>
+  <div id="p-r3" class="rule" style="left:1269px;top:549px;width:523px"></div>
+  <div id="p-n3" class="abs stat" style="left:1269px;top:578px">AED 14.2M</div>
+  <div id="p-l3" class="abs lab" style="left:1269px;top:697px;width:531px">in sales lost in 12 months</div>
+  <div id="p-behind" class="bar" style="left:128px;top:845px;width:1665px;height:107px;padding:32px 40px"><b>Behind it:</b> It was not a supply problem but a problem with demand forecasting.</div>
+</section>
+
+<!-- ===== DIAGNOSIS (slide 3) ===== -->
+<section id="s-diag" class="cream">
+  <div id="d-kick" class="abs kicker" style="left:128px;top:128px">2 · THE DIAGNOSIS</div>
+  <div id="d-head" class="abs h36" style="left:128px;top:189px;width:1647px">The loss of sale was not a supply problem but due to unscientific re-ordering : Accuracy 51%</div>
+  <div id="d-cards"></div>
+</section>
+
+<!-- ===== SOLUTION (slide 4) ===== -->
+<section id="s-sol" class="cream">
+  <div id="s-kick" class="abs kicker" style="left:128px;top:128px">3 · THE SOLUTION</div>
+  <div id="s-head" class="abs" style="left:128px;top:189px;width:1647px;font:700 64.8px/71.3px SG;color:var(--ink)">A SAP based Comprehensive demand forecasting tool with a potential accuracy of 96%</div>
+  <div id="s-tooltag" class="abs" style="left:128px;top:377px;font:700 24px/1 IN;color:var(--amber)">WHAT THE TOOL DOES</div>
+  <div id="s-nodes"></div>
+  <div id="s-effort" class="abs" style="left:1440px;top:610px;width:372px;text-align:center;padding:6px 10px;border-radius:12px;background:var(--sand);font:700 26px/1.2 IN;color:var(--amber);transform-origin:50% 0">≈75% less ordering effort<div style="font:400 19px/1.25 IN;color:var(--grey)">expected</div></div>
+  <div id="s-stores" class="abs" style="left:560px;top:646px;width:860px;height:20px"></div>
+  <div id="s-storecount" class="abs" style="left:1236px;top:643px;font:600 21px/1 IN;color:var(--grey);white-space:nowrap"></div>
+  <div id="s-credits" class="abs" style="left:128px;top:985px;width:1665px;font:400 26px/1.3 IN;color:var(--grey)"><span style="font-weight:700;color:var(--amber)">With thanks:</span> <span id="cr0">Head of Supply Chain</span><span id="cr0d"> · </span><span id="cr1">General Manager</span><span id="cr1d"> · </span><span id="cr2">Field &amp; retail teams</span></div>
+  <div id="s-phtag" class="abs" style="left:128px;top:644px;font:700 24px/1 IN;color:var(--amber)">DEPLOYMENT IN PHASES</div>
+  <div id="s-phases"></div>
+  <div id="s-banner" class="bar" style="left:128px;top:850px;width:1665px;height:107px;padding:32px 40px;font-weight:700;color:var(--gold)">Model Implemented, fine tuned and stabilized over 42 stores in 25 weeks.</div>
+</section>
+
+<!-- ===== IMPACT (slide 5) ===== -->
+<section id="s-imp" class="cream">
+  <div id="i-kick" class="abs kicker" style="left:128px;top:128px">4 · THE IMPACT</div>
+  <div id="i-head" class="abs h36" style="left:128px;top:173px;width:1647px">Potential <span id="i-175" style="position:relative;display:inline-block">175M AED<span id="i-uline" style="position:absolute;left:0;right:0;bottom:-4px;height:8px;background:var(--gold);transform-origin:left;transform:scaleX(0)"></span></span> added to the revenue over 5 years</div>
+  <div id="i-t1" class="abs small" style="left:128px;top:365px">FORECAST ACCURACY</div>
+  <div id="i-t2" class="abs small" style="left:1037px;top:365px">REVENUE ADDED, AED M (5-YEAR TOTAL: <span id="i-tot" style="color:var(--amber);display:inline-block;transform-origin:50% 85%">175</span>)</div>
+  <svg id="i-line" class="abs" style="left:128px;top:410px" width="850" height="475" viewBox="0 0 850 475"></svg>
+  <svg id="i-bars" class="abs" style="left:1037px;top:410px" width="755" height="475" viewBox="0 0 755 475"></svg>
+  <div id="i-foot" class="abs foot" style="left:128px;top:905px;width:1714px">Projection, illustrative. Year 1 builds on the AED 11.3M already recovered in the first two quarters; Years 2–5 assume accuracy rising to 96%.</div>
+</section>
+
+<!-- ===== CLOSE ===== -->
+<section id="s-close" class="navy">
+  <div id="c-rule" class="abs" style="left:128px;top:250px;width:120px;height:5px;background:var(--gold);transform-origin:left"></div>
+  <div id="c-a" class="abs" style="left:128px;top:300px;font:700 96px/1.1 SG;color:var(--cream)">From <span id="c-n1">51%</span> to <span id="c-n2" style="color:var(--gold)">84%</span>.</div>
+  <div id="c-b" class="abs" style="left:128px;top:420px;font:500 56px/1.2 SG;color:var(--sub)">From instinct to evidence.</div>
+  <div id="c-c" class="abs" style="left:128px;top:640px;font:700 64px/1.2 SG;color:var(--cream)">Meridian stopped guessing demand.</div>
+  <div id="c-d" class="abs" style="left:128px;top:730px;font:700 64px/1.2 SG;color:var(--gold)"><span id="c-d1" style="display:inline-block">Now,</span> <span id="c-d2" style="display:inline-block">it knows.</span></div>
+  <div id="c-sign" class="abs" style="left:128px;top:905px;font:400 24px/1.3 IN;color:#8796A8;letter-spacing:1px">Meridian · demand forecasting · 25 weeks · 42 stores</div>
+</section>
+
+<div id="progress" class="abs" style="left:128px;bottom:22px;height:5px;width:1664px">
+  <div class="abs" id="pg0" style="left:0;top:0;height:5px;width:410px;background:rgba(154,91,18,.18)"><div style="height:100%;width:0;background:var(--gold)"></div></div>
+  <div class="abs" id="pg1" style="left:418px;top:0;height:5px;width:410px;background:rgba(154,91,18,.18)"><div style="height:100%;width:0;background:var(--gold)"></div></div>
+  <div class="abs" id="pg2" style="left:836px;top:0;height:5px;width:410px;background:rgba(154,91,18,.18)"><div style="height:100%;width:0;background:var(--gold)"></div></div>
+  <div class="abs" id="pg3" style="left:1254px;top:0;height:5px;width:410px;background:rgba(154,91,18,.18)"><div style="height:100%;width:0;background:var(--gold)"></div></div>
+</div>
+<div id="black" class="abs" style="inset:0;background:#000;opacity:1;pointer-events:none"></div>
+</div>
+
+<script>
+const IN = 144;
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const eo = p => 1 - Math.pow(1 - p, 3);                 // easeOutCubic
+const eio = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const eback = p => { const c1 = 1.4, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); };
+let T = 0, TL = null;
+const cue = n => (TL.cues[n] || null);
+function P(n, dur = .8, delay = 0) { const c = cue(n); if (!c) return 0; return clamp((T - c.t - delay) / dur); }
+function active(n, nextNames) { const c = cue(n); if (!c || T < c.t) return false; for (const m of nextNames) { const d = cue(m); if (d && T >= d.t) return false; } return true; }
+function fadeUp(el, p, dy = 28) { el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * dy}px)`; }
+function splitWords(el) {
+  // wrap each word of text nodes; nested elements (e.g. highlighted "175M AED") animate as one word
+  const out = [];
+  [...el.childNodes].forEach(nd => {
+    if (nd.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      nd.textContent.split(/([ \t\n\r]+)/).forEach(w => { if (!w) return; if (/^[ \t\n\r]+$/.test(w)) frag.appendChild(document.createTextNode(w)); else { const s = document.createElement('span'); s.className = 'w'; s.textContent = w; frag.appendChild(s); out.push(s); } });
+      el.replaceChild(frag, nd);
+    } else { nd.classList.add('w'); out.push(nd); }
+  });
+  return out;
+}
+function words(el, p, stagger = .06) { const ws = el._ws || (el._ws = splitWords(el)); const n = ws.length; ws.forEach((w, i) => { const q = eo(clamp((p * (1 + stagger * n) - i * stagger) / 1)); w.style.opacity = q; w.style.transform = `translateY(${(1 - q) * 36}px)`; }); }
+function count(el, p, to, dec, pre = '', suf = '') { const v = to * eo(p); el.textContent = pre + v.toFixed(dec) + suf; }
+
+/* ---------- build dynamic DOM (diagnosis cards, nodes, phases, charts, dots) ---------- */
+function build() {
+  // 42 store dots on title
+  const dots = $('dots'); for (let i = 0; i < 42; i++) { const d = document.createElement('div'); d.className = 'abs dot'; d.style.cssText = `left:${(i % 21) * 80}px;top:${Math.floor(i / 21) * 60}px;width:22px;height:22px;border-radius:5px;background:#3E556E;opacity:0`; dots.appendChild(d); }
+  // diagnosis cards
+  const C = [[128, 'RISK ESTIMATION', 'Estimation of lost Sales', '23% of SKUs out every week', false], [554, 'NEGATIVE VALIDATION', 'Not a Supply Problem', 'Supply against order was 99.6%', false], [981, 'THE REAL PROBLEM', 'Poor Forecast Accuracy', '51% forecast accuracy vs Sales', false], [1407, 'THE ROOT CAUSE', 'Feeler based re-ordering', 'Salespeople placed re-orders without scientific methodology &amp; disconnected systems', true]];
+  $('d-cards').innerHTML = C.map((c, i) => `<div id="card${i}" class="abs" style="left:${c[0]}px;top:465px;width:383px;height:420px;isolation:isolate">
+     ${c[4] ? '<div id="card3glow" class="abs" style="left:-24px;top:-24px;width:431px;height:440px;border-radius:14px;background:rgba(232,163,61,.10);opacity:0;z-index:-1"></div>' : ''}
+     <div class="rule" id="card${i}r" style="left:0;top:0;width:383px;${c[4] ? 'background:var(--amberline)' : ''}"></div>
+     <div class="abs clabel" style="left:0;top:29px;white-space:nowrap">${c[1]}</div>
+     <div class="abs ctitle" style="left:0;top:71px;width:383px">${c[2]}</div>
+     <div class="abs cbody" style="left:0;top:172px;width:383px">${c[3]}</div>
+   </div>`).join('');
+  // tool nodes
+  const N = [[1.69, 'image3.png', 'SAP data', 'sales, stock, orders', true], [4.00, 'image4.png', 'Historical', 'sales analysis'], [6.32, 'image5.png', 'Seasonal', 'variation'], [8.62, 'image6.png', 'New product', 'introduction'], [10.94, 'image7.png', 'Order recommendation,', 'outliers to approval']];
+  let h = '';
+  N.forEach((n, i) => {
+    const x = n[0] * IN, y = 2.95 * IN;
+    if (i > 0) { const ax = (N[i - 1][0] + .83) * IN, aw = (n[0] - N[i - 1][0] - .95) * IN; h += `<svg id="arr${i}" class="abs" style="left:${ax}px;top:${3.30 * IN - 10}px" width="${aw + 4}" height="20"><line x1="0" y1="10" x2="${aw - 10}" y2="10" stroke="#CFC8BA" stroke-width="4"/><path d="M${aw - 14},2 L${aw},10 L${aw - 14},18" fill="none" stroke="#CFC8BA" stroke-width="4"/></svg>`; }
+    h += `<div id="ring${i}" class="ring" style="left:${x - 14}px;top:${y - 14}px;width:${100.8 + 28}px;height:${100.8 + 28}px"></div>`;
+    h += `<div id="node${i}" class="node" style="left:${x}px;top:${y}px;${n[4] ? 'background:var(--amber)' : ''}"><img src="x/ppt/media/${n[1]}"></div>`;
+    h += `<div id="nlab${i}" class="abs" style="left:${x + 50.4 - 158}px;top:${3.75 * IN}px;width:316px"><div class="cap13b">${n[2]}</div><div class="cap13">${n[3]}</div></div>`;
+  });
+  $('s-nodes').innerHTML = h;
+  let st = ''; for (let i = 0; i < 42; i++) st += `<div class="abs stile" style="left:${i * 16}px;top:0;width:12px;height:12px;border-radius:3px;background:#CFC8BA"></div>`; $('s-stores').innerHTML = st;
+  // phases (pentagon + chevrons)
+  const PH = [[0.89, 'image8.png', 'Diagnose', 'root cause', 'var(--navy)', '#F1DDB8', true], [3.77, 'image9.png', 'Design', 'model + SAP link', 'var(--navy)', '#F1DDB8'], [6.65, 'image10.png', 'Pilot', '6 stores', 'var(--amber)', '#FFF4E0'], [9.53, 'image11.png', 'Rollout', '42 stores', 'var(--amber)', '#FFF4E0']];
+  const W = 2.92 * IN, Hh = .82 * IN, tip = .41 * IN;
+  $('s-phases').innerHTML = PH.map((p, i) => {
+    const clip = p[6] ? `polygon(0 0, ${W - tip}px 0, ${W}px 50%, ${W - tip}px 100%, 0 100%)` : `polygon(0 0, ${W - tip}px 0, ${W}px 50%, ${W - tip}px 100%, 0 100%, ${tip}px 50%)`;
+    const ix = p[6] ? .18 * IN : .42 * IN;
+    return `<div id="ph${i}" class="chev" style="left:${p[0] * IN}px;top:${4.78 * IN + 12}px;width:${W}px;height:${Hh}px;background:${p[4]};clip-path:${clip}">
+      <img src="x/ppt/media/${p[1]}" style="position:absolute;left:${ix}px;top:${.25 * IN}px;width:${.32 * IN}px;height:${.32 * IN}px">
+      <div style="position:absolute;left:${ix + .45 * IN}px;top:${.17 * IN}px"><div class="t1">${p[2]}</div><div class="t2" style="color:${p[5]}">${p[3]}</div></div></div>`;
+  }).join('');
+  // line chart
+  const cats = ['Before', 'Pilot', 'Rollout', 'Today', '+6 months', 'Long term'], ach = [51, 65, 72, 84], proj = [84, 90, 96];
+  const X = i => 60 + i * 140, Y = v => 400 - (v - 40) * 5.6;
+  let s = `<g id="lc-axis"><line x1="20" y1="425" x2="840" y2="425" stroke="#CFC8BA" stroke-width="2"/>${cats.map((c, i) => `<line x1="${X(i) + 70}" y1="425" x2="${X(i) + 70}" y2="433" stroke="#CFC8BA" stroke-width="2"/><text x="${X(i)}" y="462" text-anchor="middle" font-size="22" fill="#4A5568">${c}</text>`).join('')}
+    <g transform="translate(300,22)"><line x1="0" y1="0" x2="46" y2="0" stroke="#12202E" stroke-width="5"/><circle cx="23" cy="0" r="7" fill="#12202E"/><text x="56" y="8" font-size="22" fill="#4A5568">Achieved</text>
+    <line x1="180" y1="0" x2="226" y2="0" stroke="#9A5B12" stroke-width="5" stroke-dasharray="12 8"/><circle cx="203" cy="0" r="7" fill="#9A5B12"/><text x="236" y="8" font-size="22" fill="#4A5568">Projected</text></g></g>`;
+  s += `<path id="lc-ach" d="M${ach.map((v, i) => `${X(i)},${Y(v)}`).join(' L')}" fill="none" stroke="#12202E" stroke-width="6" stroke-linejoin="round"/>`;
+  s += `<clipPath id="projclip"><rect id="projrect" x="0" y="0" width="0" height="475"/></clipPath><path id="lc-proj" clip-path="url(#projclip)" d="M${proj.map((v, i) => `${X(i + 3)},${Y(v)}`).join(' L')}" fill="none" stroke="#9A5B12" stroke-width="6" stroke-dasharray="16 10"/>`;
+  ach.forEach((v, i) => { s += `<circle id="lm${i}" cx="${X(i)}" cy="${Y(v)}" r="11" fill="#12202E"/><text id="ll${i}" x="${X(i)}" y="${Y(v) - 24}" text-anchor="middle" font-size="27" font-weight="700" fill="#12202E">${v}%</text>`; });
+  [90, 96].forEach((v, i) => { s += `<circle id="pm${i}" cx="${X(i + 4)}" cy="${Y(v)}" r="11" fill="#9A5B12"/><text id="pl${i}" x="${X(i + 4)}" y="${Y(v) - 24}" text-anchor="middle" font-size="27" font-weight="700" fill="#9A5B12">${v}%</text>`; });
+  s += `<g id="delta" opacity="0"><line x1="${X(3) + 46}" y1="${Y(84)}" x2="${X(3) + 46}" y2="${Y(51)}" stroke="#E8A33D" stroke-width="4"/><line x1="${X(3) + 36}" y1="${Y(84)}" x2="${X(3) + 56}" y2="${Y(84)}" stroke="#E8A33D" stroke-width="4"/><line x1="${X(3) + 36}" y1="${Y(51)}" x2="${X(3) + 56}" y2="${Y(51)}" stroke="#E8A33D" stroke-width="4"/><text x="${X(3) + 66}" y="${(Y(84) + Y(51)) / 2 + 10}" font-size="30" font-weight="700" fill="#9A5B12">+33 pts</text></g>`;
+  $('i-line').innerHTML = s;
+  // bar chart
+  const yrs = [25, 30, 35, 40, 45]; const bw = 102, gap = 151, base = 425, sc = 8.2;
+  let b = `<g id="bc-axis"><line x1="0" y1="${base}" x2="755" y2="${base}" stroke="#CFC8BA" stroke-width="2"/>` + yrs.map((v, i) => `<text x="${38 + i * gap + bw / 2}" y="462" text-anchor="middle" font-size="22" fill="#4A5568">Year ${i + 1}</text>`).join('') + `</g>`;
+  yrs.forEach((v, i) => { const x = 38 + i * gap; b += `<rect id="b${i}" x="${x}" y="${base}" width="${bw}" height="0" fill="${i ? '#F1DDB8' : '#12202E'}" stroke="${i ? '#9A5B12' : '#12202E'}" stroke-width="2.5"/><text id="bl${i}" x="${x + bw / 2}" y="${base - 16}" text-anchor="middle" font-size="27" font-weight="700" fill="#1B2733">${v}</text>`; });
+  b += `<g id="avg" opacity="0"><line x1="16" y1="${base - 35 * sc}" x2="745" y2="${base - 35 * sc}" stroke="#E8A33D" stroke-width="3" stroke-dasharray="10 7"/><text x="20" y="${base - 35 * sc - 12}" text-anchor="start" font-size="24" font-weight="700" fill="#9A5B12">≈35 a year</text></g>`;
+  window._bars = { yrs, base, sc };
+  $('i-bars').innerHTML = b;
+  window._len = {}; ['lc-ach', 'lc-proj'].forEach(id => { window._len[id] = document.getElementById(id).getTotalLength(); });
+}
+
+/* ---------- scenes ---------- */
+function scene(name) { const s = TL.scenes.find(x => x.name === name); return s; }
+function sceneVis(id, name) {
+  const s = scene(name), el = $(id), td = .9;
+  let o = 0, dx = 0;
+  if (T >= s.in && T <= s.out + td) {
+    o = s.first ? 1 : eio(clamp((T - s.in) / td)); dx = 0;
+  }
+  el.style.opacity = o; el.style.transform = `translateX(${dx}px)`; return o > 0;
+}
+
+function renderTitle() {
+  if (!sceneVis('s-title', 'title')) return;
+  const ds = document.querySelectorAll('.dot'), c = cue('title.in'), d = c ? c.d : 3;
+  const fe = cue('title.feel'); const hd = cue('title.headline');
+  ds.forEach((el, i) => { const q = eo(clamp((T - c.t - .25 - i * (d * .8 / 42)) / .35)); const dim = 1 - .6 * P('title.headline', 1.2);
+    let fl = 1; if (fe && T > fe.t && (!hd || T < hd.t + .6)) { const r = Math.sin(i * 12.9898) * 43758.5453; const ph = r - Math.floor(r); fl = .45 + .55 * Math.abs(Math.sin((T - fe.t) * (1.3 + 2.1 * ph) + ph * 6.28)); if (i % 7 === 3) el.style.background = '#9A5B12'; }
+    else el.style.background = '#3E556E';
+    el.style.opacity = q * dim * fl; el.style.transform = `scale(${.4 + .6 * q})`; });
+  const ph = P('title.headline', 1.6); $('t-rule').style.transform = `scaleX(${eo(clamp(ph * 2))})`; words($('t-head'), ph, .05);
+  fadeUp($('t-sub'), eo(P('title.sub', 1.0)));
+}
+function renderProblem() {
+  if (!sceneVis('s-problem', 'problem')) return;
+  const k = P('problem.kicker', .7); $('p-kick').style.clipPath = `inset(0 ${100 - 100 * eo(k)}% 0 0)`;
+  words($('p-head'), P('problem.headline', 1.4, .2), .045);
+  [[1, 51, 0, '', '%'], [2, 23, 0, '', '%'], [3, 14.2, 1, 'AED ', 'M']].forEach(([i, to, dec, pre, suf]) => {
+    const n = 'problem.s' + i, pr = P(n, .7), pc = P(n, 1.9, .3);
+    $('p-r' + i).style.transform = `scaleX(${eo(pr)})`;
+    const el = $('p-n' + i); el.style.opacity = pc > 0 ? 1 : 0; count(el, pc, to, dec, pre, suf);
+    fadeUp($('p-l' + i), eo(P(n, .8, .5)));
+  });
+  const b = eo(P('problem.behind', .9)); const bh = $('p-behind'); bh.style.clipPath = `inset(0 ${100 - 100 * b}% 0 0)`; bh.style.opacity = b > 0 ? 1 : 0;
+}
+function renderDiag() {
+  if (!sceneVis('s-diag', 'diagnosis')) return;
+  $('d-kick').style.clipPath = `inset(0 ${100 - 100 * eo(P('diag.kicker', .7))}% 0 0)`;
+  words($('d-head'), P('diag.headline', 1.6, .2), .04);
+  const names = ['diag.c1', 'diag.c2', 'diag.c3', 'diag.c4'];
+  names.forEach((n, i) => {
+    const card = $('card' + i), p = P(n, .9);
+    card.style.opacity = p > 0 ? 1 : 0;
+    $('card' + i + 'r').style.transform = `scaleX(${eo(clamp(p * 1.4))})`;
+    [...card.children].filter(ch => ch.id !== 'card3glow' && !ch.classList.contains('rule')).forEach((ch, j) => {
+      const q = (i === 1 && j >= 1) ? P('diag.c2b', .8, j === 2 ? 2.4 : 0) : P(n, .8, .15 + j * .12); fadeUp(ch, eo(q), 22); });
+    // focus: dim earlier cards while a later one is being explained; restore at diag.all
+    const later = names.slice(i + 1).some(m => cue(m) && T >= cue(m).t);
+    const restore = P('diag.all', .8);
+    const dim = later ? 1 - .5 * eo(clamp((T - Math.min(...names.slice(i + 1).map(m => cue(m) ? cue(m).t : 1e9))) / .6)) : 1;
+    card.style.filter = ''; card.style.opacity = (p > 0 ? 1 : 0) * Math.min(1, dim + restore);
+  });
+  const g = $('card3glow'); if (g) g.style.opacity = eo(P('diag.c4', 1.0, .6)) * (1 - .6 * P('diag.all', 1));
+}
+function renderSol() {
+  if (!sceneVis('s-sol', 'solution')) return;
+  $('s-kick').style.clipPath = `inset(0 ${100 - 100 * eo(P('sol.kicker', .7))}% 0 0)`;
+  words($('s-head'), P('sol.headline', 1.6, .2), .04);
+  fadeUp($('s-tooltag'), eo(P('sol.n1', .6)), 14);
+  const nn = ['sol.n1', 'sol.n2', 'sol.n3', 'sol.n4', 'sol.n5'];
+  nn.forEach((n, i) => {
+    const p = P(n, .7, i ? .35 : 0);
+    const nd = $('node' + i); nd.style.opacity = p > 0 ? 1 : 0; nd.style.transform = `scale(${p > 0 ? eback(p) : 0})`;
+    fadeUp($('nlab' + i), eo(P(n, .8, i ? .55 : .2)), 18);
+    if (i > 0) { const a = $('arr' + i); const q = eo(P(n, .45)); a.style.clipPath = `inset(0 ${100 - 100 * q}% 0 0)`; }
+    const on = active(n, nn.slice(i + 1).concat(['sol.p12'])); const r = $('ring' + i);
+    if (on) { const c = cue(n); const ph = ((T - c.t) % 1.6) / 1.6; r.style.opacity = .85 * (1 - ph) * clamp((T - c.t - .3) / .3); r.style.transform = `scale(${.86 + .22 * ph})`; } else r.style.opacity = 0;
+  });
+  { const pe = P('sol.effort', .6), ce = cue('sol.effort'); const el = $('s-effort'); el.style.opacity = eo(pe);
+    const settle = ce ? clamp((T - ce.t - 2.2) / .8) : 0; el.style.transform = `scale(${pe > 0 ? (1.18 - .18 * eio(settle)) * (.9 + .1 * eo(pe)) : 1})`; }
+  { const sp = eo(P('sol.p12', .6)); $('s-stores').style.opacity = sp; $('s-storecount').style.opacity = sp;
+    const a3 = P('sol.p3', .9, .2), a4 = P('sol.p4', 1.4, .2); const lit = Math.round(6 * eo(a3) + 36 * eo(a4));
+    document.querySelectorAll('.stile').forEach((el, i) => { el.style.background = i < lit ? '#9A5B12' : '#CFC8BA'; });
+    $('s-storecount').textContent = lit ? `${lit} of 42 stores live` : 'stores live: 0'; }
+  { const cr = cue('sol.credits'); const base = eo(P('sol.credits', .6)); $('s-credits').style.opacity = base;
+    [0, 1, 2].forEach(k => { const q = cr ? eo(clamp((T - cr.t - cr.d * [0.42, 0.62, 0.78][k] + .4) / .5)) : 0; $('cr' + k).style.opacity = q; if (k < 2) $('cr' + k + 'd').style.opacity = q; }); }
+  fadeUp($('s-phtag'), eo(P('sol.p12', .6)), 14);
+  const ph = [['sol.p12', 0], ['sol.p12', .55], ['sol.p3', 0], ['sol.p4', 0]];
+  ph.forEach(([n, dl], i) => { const p = eo(P(n, .7, dl)); const el = $('ph' + i); el.style.opacity = p; el.style.transform = `translateX(${(1 - p) * -60}px)`; });
+  const b = eo(P('sol.banner', .9)); const bn = $('s-banner'); bn.style.clipPath = `inset(0 ${100 - 100 * b}% 0 0)`; bn.style.opacity = b > 0 ? 1 : 0;
+}
+function renderImp() {
+  if (!sceneVis('s-imp', 'impact')) return;
+  $('i-kick').style.clipPath = `inset(0 ${100 - 100 * eo(P('imp.kicker', .7))}% 0 0)`;
+  words($('i-head'), P('imp.headline', 1.4, .2), .05);
+  const ca = cue('imp.line.achieved'); const da = ca ? Math.max(3, ca.d * .92) : 4;
+  fadeUp($('i-t1'), eo(P('imp.line.achieved', .6)), 12);
+  $('lc-axis').style.opacity = eo(P('imp.line.achieved', .6));
+  const pa = P('imp.line.achieved', da, .3), L = window._len['lc-ach'];
+  const ach = $('lc-ach'); ach.style.strokeDasharray = L; ach.style.strokeDashoffset = L * (1 - pa);
+  [0, 1, 2, 3].forEach(i => { const th = i / 3; const q = eo(clamp((pa - th) / .1 + 1)); $('lm' + i).style.opacity = pa > 0 ? q : 0; $('ll' + i).style.opacity = pa > 0 ? q : 0; });
+  const pp = P('imp.line.projected', 1.8, .2), L2 = window._len['lc-proj'];
+  const pr = $('lc-proj'); pr.style.opacity = pp > 0 ? 1 : 0; $('projrect').setAttribute('width', 480 + (790 - 480) * pp);
+  [0, 1].forEach(i => { const q = eo(clamp((pp - (i + 1) / 2) * 4 + .5)); $('pm' + i).style.opacity = pp > 0 ? q : 0; $('pl' + i).style.opacity = pp > 0 ? q : 0; });
+  const dl = eo(P('imp.delta', .8)); $('delta').setAttribute('opacity', dl * (1 - P('imp.line.projected', .8)));
+  fadeUp($('i-t2'), eo(P('imp.bars', .6)), 12);
+  $('bc-axis').style.opacity = eo(P('imp.bars', .6));
+  const BB = window._bars; [0, 1, 2, 3, 4].forEach(i => { const q = eo(P('imp.bars', .9, .25 + i * .32)); const h = BB.yrs[i] * BB.sc * q; const r = $('b' + i);
+    r.setAttribute('y', BB.base - h); r.setAttribute('height', h); r.style.opacity = q > 0 ? 1 : 0; const l = $('bl' + i); l.setAttribute('y', BB.base - h - 16); l.style.opacity = clamp(q * 2 - .6); });
+  $('avg').setAttribute('opacity', eo(P('imp.avg', .8, 1.2)) * (1 - eo(P('imp.total', .8))));
+  fadeUp($('i-foot'), eo(P('imp.bars', .8, 2.0)), 10);
+  const tt = P('imp.total', .9); $('i-uline').style.transform = `scaleX(${eo(tt)})`;
+  $('i-tot').style.transform = `scale(${1 + .3 * Math.sin(Math.PI * clamp(tt))})`;
+}
+function renderClose() {
+  if (!sceneVis('s-close', 'close')) return;
+  const a = P('close.in', 1.0); $('c-rule').style.transform = `scaleX(${eo(a)})`; fadeUp($('c-a'), eo(a));
+  const ci = cue('close.in'); if (ci) { const q = P('close.in', 1.6, .2); $('c-n1').textContent = '51%'; $('c-n2').textContent = Math.round(51 + 33 * eo(q)) + '%'; }
+  fadeUp($('c-b'), eo(P('close.in', .9, Math.max(1.2, ci ? ci.d * .55 : 1.5))));
+  fadeUp($('c-c'), eo(P('close.line', 1.0))); fadeUp($('c-d1'), eo(P('close.final1', .9)), 20); fadeUp($('c-d2'), eo(P('close.final2', 1.0)), 20); fadeUp($('c-sign'), eo(P('close.final2', 1.0, 1.4)), 10);
+  const dim = 1 - .55 * P('close.line', 1.0); $('c-a').style.opacity = parseFloat($('c-a').style.opacity) * dim; $('c-b').style.opacity = parseFloat($('c-b').style.opacity) * dim;
+}
+function renderGlobal() {
+  const fin = clamp(T / 1.0), fout = clamp((TL.total - T) / 1.5);
+  $('black').style.opacity = 1 - Math.min(fin, fout);
+  const sec = ['problem', 'diagnosis', 'solution', 'impact'].map(scene);
+  const a = sec[0].in, b = sec[3].out;
+  sec.forEach((x, k) => { $('pg' + k).firstElementChild.style.width = (clamp((T - x.in) / (x.out - x.in)) * 100) + '%'; });
+  $('progress').style.opacity = (T > a && T < b + .9) ? clamp((T - a) / .9) * clamp((b + .9 - T) / .9) : 0;
+}
+window.render = function (t) { T = t; renderGlobal(); renderTitle(); renderProblem(); renderDiag(); renderSol(); renderImp(); renderClose(); };
+window.init = async function (tl) { TL = tl; build(); await document.fonts.ready; await Promise.all([...document.images].map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; }))); return true; };
+</script>
+</body></html>
